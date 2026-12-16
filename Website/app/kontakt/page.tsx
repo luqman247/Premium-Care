@@ -5,7 +5,8 @@ import { CrisisHelp } from "@/components/CrisisHelp";
 import { EditorialBanner } from "@/components/EditorialBanner";
 import { FreeCareMessage } from "@/components/FreeCareMessage";
 import { ASSET_IDS } from "@/lib/dam/asset-ids";
-import { COMPANY } from "@/lib/company";
+import { SecureContactNotice } from "@/components/SecureContactNotice";
+import { COMPANY, companyLocalityLine } from "@/lib/company";
 import { PHOTOGRAPHY } from "@/lib/photography";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -57,6 +58,7 @@ export default function ContactPage() {
               {COMPANY.email}
             </a>
           </p>
+          <SecureContactNotice className="text-[15px] leading-body text-ivory/70 mt-6" />
           <p className="text-[13px] text-ivory/60 mt-6 uppercase tracking-wide">
             {COMPANY.openingHours.display}
           </p>
@@ -82,9 +84,11 @@ export default function ContactPage() {
           <h2 className="text-[30px] leading-normal text-midnight">Område</h2>
           <p className="text-[19px] leading-body text-midnight/90 mt-8">
             {COMPANY.legalName}
+            <br />
+            {companyLocalityLine()}
           </p>
           <p className="text-[17px] leading-body text-midnight/70 mt-6">
-            Hjemmepleje i Aarhus og Østjylland. Kontor efter aftale. Pleje leveres i
+            Hjemmepleje i Ikast. Kontor efter aftale. Pleje leveres i
             borgernes hjem
           </p>
         </div>

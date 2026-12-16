@@ -55,6 +55,16 @@ SMTP sending uses the optional `nodemailer` package.
 - Subject: `Ny henvendelse fra PremiumCare.dk`
 - Body labels (Danish): Navn, Telefon, Besked, Sendt fra, Tidspunkt
 
+## Security
+
+- CPR numbers are rejected in the browser and on the server (`lib/secure-contact.ts`)
+- Visitors are told not to send health data or other sensitive data in the form or by ordinary e-mail
+- SMTP: encryption is mandatory, minimum TLS 1.2, with certificate check. No unencrypted fallback
+- Resend: set the domain's TLS setting to **Enforced** in the Resend dashboard, and sign a data processing agreement first
+- Submissions from other websites are rejected
+- Functions run in Stockholm (`vercel.json`, region `arn1`)
+- The image admin (`/media`, `/api/dam`) returns 404 in production (`middleware.ts`). Use it locally with `npm run dev`
+
 ## Local test
 
 1. Set `RESEND_API_KEY` (or SMTP) in `.env.local`

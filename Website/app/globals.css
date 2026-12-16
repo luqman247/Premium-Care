@@ -2645,6 +2645,13 @@
     color: rgba(22, 34, 47, 0.48);
   }
 
+  .contact-notice {
+    margin: 0.25rem 0 0.75rem;
+    font-size: var(--text-caption);
+    line-height: var(--leading-body);
+    color: rgba(22, 34, 47, 0.78);
+  }
+
   .contact-actions {
     margin-top: var(--space-3);
   }

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { CrestSeal } from "@/components/CrestSeal";
+import { SecureContactNotice } from "@/components/SecureContactNotice";
 import { COMPANY } from "@/lib/company";
+import { containsCpr, CPR_ERROR } from "@/lib/secure-contact";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -19,6 +21,7 @@ export function ContactForm() {
   const phoneId = `${formId}-phone`;
   const messageId = `${formId}-message`;
   const helperId = `${formId}-helper`;
+  const noticeId = `${formId}-notice`;
   const statusId = `${formId}-status`;
 
   const [name, setName] = useState("");
@@ -43,6 +46,12 @@ export function ContactForm() {
       trimmedPhone.replace(/[\s()+-]/g, "").length < 8
     ) {
       next.phone = "Angiv et gyldigt telefonnummer";
+    }
+
+    if (containsCpr(name, trimmedPhone, trimmedMessage)) {
+      next.form = CPR_ERROR;
+      if (containsCpr(trimmedPhone)) next.phone = CPR_ERROR;
+      if (containsCpr(trimmedMessage)) next.message = CPR_ERROR;
     }
 
     return next;
@@ -203,6 +212,7 @@ export function ContactForm() {
           <label htmlFor={messageId} className="contact-label">
             Besked
           </label>
+          <SecureContactNotice id={noticeId} className="contact-notice" />
           <textarea
             id={messageId}
             name="message"
@@ -215,7 +225,9 @@ export function ContactForm() {
             maxLength={4000}
             aria-invalid={messageInvalid || undefined}
             aria-describedby={
-              messageInvalid ? `${messageId}-error ${helperId}` : helperId
+              messageInvalid
+                ? `${messageId}-error ${noticeId} ${helperId}`
+                : `${noticeId} ${helperId}`
             }
           />
           {messageInvalid ? (
@@ -256,7 +268,7 @@ export function ContactForm() {
         </p>
         <p className="contact-privacy">
           Fortrolig behandling{" "}
-          <Link href="/privatliv" className="signature-link">
+          <Link href="/privatliv#henvendelser" className="signature-link">
             Privatliv
           </Link>
         </p>

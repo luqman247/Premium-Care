@@ -10,21 +10,22 @@ export const COMPANY = {
   /**
    * CVR appears on the public legal line (Ed1.1):
    * “PremiumCare ApS · CVR 46542568”
-   * Registered address is retained for internal/governance use only —
-   * do not render postal locality in the global public footer.
+   * Postal locality is shown on /kontakt and in LocalBusiness JSON-LD —
+   * do not render it in the global public footer.
    */
   cvr: "46542568",
   address: {
-    postalCode: "8260",
-    locality: "Viby J",
+    postalCode: "7430",
+    locality: "Ikast",
+    municipality: "Ikast-Brande Kommune",
     country: "Danmark",
     countryCode: "DK",
   },
   email: "bibi@premiumcare.dk",
   phone: {
-    display: "+45 42 26 44 21",
-    href: "tel:+4542264421",
-    schema: "+45-42-26-44-21",
+    display: "+45 31 51 68 51",
+    href: "tel:+4531516851",
+    schema: "+45-31-51-68-51",
   },
   openingHours: {
     display: "Man-fre 07:00-15:00",
@@ -35,9 +36,9 @@ export const COMPANY = {
   foundedYear: 2026,
 } as const;
 
-/** Public locality line — retained for internal/governance pages only */
+/** Public locality line — contact page */
 export function companyLocalityLine() {
-  return `${COMPANY.address.postalCode} ${COMPANY.address.locality}`;
+  return `${COMPANY.address.postalCode} ${COMPANY.address.locality}, ${COMPANY.address.municipality}`;
 }
 
 /** Ed1.1 public legal line for footers */
@@ -93,6 +94,7 @@ export function localBusinessJsonLd() {
     url: COMPANY.url,
     telephone: COMPANY.phone.schema,
     email: COMPANY.email,
+    address: companyPostalAddress(),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

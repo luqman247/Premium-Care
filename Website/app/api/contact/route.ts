@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { sendContactEmail } from "@/lib/contact-mail";
+import { containsCpr, CPR_ERROR } from "@/lib/secure-contact";
 
 export const runtime = "nodejs";
 
 const MAX_NAME = 120;
 const MAX_PHONE = 40;
 const MAX_MESSAGE = 4000;
+const MAX_SOURCE = 100;
 
 type ParsedBody = {
   name: string;
@@ -77,11 +79,38 @@ function validate(body: ParsedBody): string | null {
     return "Beskeden er for lang";
   }
 
+  if (containsCpr(body.name, body.phone, body.message)) {
+    return CPR_ERROR;
+  }
+
   return null;
 }
 
+/** Browsers always send Origin on POST. Reject submissions from other sites */
+function isCrossSite(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    return new URL(origin).host !== request.headers.get("host");
+  } catch {
+    return true;
+  }
+}
+
 export async function POST(request: Request) {
-  const body = await parseRequest(request);
+  if (isCrossSite(request)) {
+    return NextResponse.json({ ok: false }, { status: 403 });
+  }
+
+  let body: ParsedBody;
+  try {
+    body = await parseRequest(request);
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "Beskeden kunne ikke læses. Prøv igen" },
+      { status: 400 },
+    );
+  }
   const jsonMode = wantsJson(request);
 
   // Honeypot — silently accept without sending
@@ -110,7 +139,7 @@ export async function POST(request: Request) {
     name: body.name,
     phone: body.phone,
     message: body.message,
-    source: body.source || "/kontakt",
+    source: (body.source || "/kontakt").slice(0, MAX_SOURCE),
     userAgent: request.headers.get("user-agent") || undefined,
     submittedAt: new Date().toISOString(),
   });

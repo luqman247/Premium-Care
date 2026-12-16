@@ -19,7 +19,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Bliv en del af Premium Care",
   description:
-    "Arbejd med værdighed, struktur og faglighed i Aarhus og Østjylland. Premium Care er under etablering",
+    "Arbejd med værdighed, struktur og faglighed i Ikast. Premium Care er under etablering",
   path: "/karriere",
   imageAssetId: ASSET_IDS.careersHero,
 });
@@ -207,6 +207,14 @@ export default function CareersPage() {
           </p>
           <p className="text-[13px] text-ivory/60 mt-6 uppercase tracking-wide">
             Vi svarer på ansøgninger inden for {RECRUITMENT_RESPONSE_DAYS} arbejdsdage
+          </p>
+          <p className="text-[15px] leading-body text-ivory/80 mt-6">
+            <Link
+              href="/privatliv#ansoegere"
+              className="underline underline-offset-4 hover:text-ivory focus-ring"
+            >
+              Sådan behandler vi din ansøgning
+            </Link>
           </p>
           <p className="text-[13px] text-ivory/60 mt-6">
             <Link

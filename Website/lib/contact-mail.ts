@@ -105,6 +105,9 @@ async function sendViaSmtp(
       host,
       port,
       secure: port === 465,
+      // Never fall back to an unencrypted or outdated connection
+      requireTLS: true,
+      tls: { minVersion: "TLSv1.2", rejectUnauthorized: true },
       auth: { user, pass },
     });
 
