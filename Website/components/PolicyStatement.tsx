@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TrustPolicy } from "@/lib/trust-policies";
+import { SecureContactNotice } from "@/components/SecureContactNotice";
 import { COMPANY } from "@/lib/company";
 
 type PolicyStatementProps = {
@@ -101,6 +102,7 @@ export function PolicyStatement({ policy }: PolicyStatementProps) {
                 {COMPANY.email}
               </a>
             </p>
+            <SecureContactNotice className="text-[15px] leading-body text-midnight/70 mt-6" />
           </section>
         )}
 
