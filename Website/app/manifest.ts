@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: COMPANY.brandName,
     short_name: COMPANY.brandName,
-    description: "Hjemmepleje i Aarhus og Østjylland",
+    description: "Hjemmepleje i Ikast",
     lang: "da",
     start_url: "/",
     scope: "/",

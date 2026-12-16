@@ -19,7 +19,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Bliv en del af Premium Care",
   description:
-    "Arbejd med værdighed, struktur og faglighed i Aarhus og Østjylland. Premium Care er under etablering",
+    "Arbejd med værdighed, struktur og faglighed i Ikast. Premium Care er under etablering",
   path: "/karriere",
   imageAssetId: ASSET_IDS.careersHero,
 });

@@ -1,6 +1,6 @@
 import { COMPANY } from "@/lib/company";
 
-export const RECRUITMENT_REGION = "Aarhus og Østjylland";
+export const RECRUITMENT_REGION = "Ikast";
 
 export const WORKPLACE_PROMISES = [
   {

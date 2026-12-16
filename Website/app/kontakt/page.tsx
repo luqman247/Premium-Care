@@ -88,7 +88,7 @@ export default function ContactPage() {
             {companyLocalityLine()}
           </p>
           <p className="text-[17px] leading-body text-midnight/70 mt-6">
-            Hjemmepleje i Aarhus og Østjylland. Kontor efter aftale. Pleje leveres i
+            Hjemmepleje i Ikast. Kontor efter aftale. Pleje leveres i
             borgernes hjem
           </p>
         </div>

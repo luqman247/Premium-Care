@@ -11,7 +11,7 @@ import { VORES_LOFTE_COMPASS } from "@/lib/vores-lofte";
 export const metadata: Metadata = buildPageMetadata({
   title: "Min historie · Premium Care",
   description:
-    "Historien bag Premium Care. Fra Sønderborg og en farmors sidste kapitel til hjemmepleje med værdighed i Aarhus og Østjylland",
+    "Historien bag Premium Care. Fra Sønderborg og en farmors sidste kapitel til hjemmepleje med værdighed i Ikast",
   path: "/min-historie",
   imageAssetId: ASSET_IDS.founderStory,
   absoluteTitle: true,
