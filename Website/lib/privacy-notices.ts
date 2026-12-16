@@ -95,7 +95,8 @@ export const PRIVACY_NOTICES: PrivacyNotice[] = [
           "Dine pårørende, hvis du ønsker det. Vi fortæller ikke noget til din familie, fordi de spørger. Vi fortæller det, fordi du har sagt, at vi må",
         ],
         paragraphs: [
-          "Vi sender ikke dine oplysninger ud af Danmark, og vi bruger dem ikke til reklame, salg eller statistik om dig",
+          "Skriver du til os på mail, ligger mailen på servere i EU",
+          "Vi bruger ikke dine oplysninger til reklame, salg eller statistik om dig",
         ],
       },
       {
