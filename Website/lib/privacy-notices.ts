@@ -2,12 +2,8 @@ import { COMPANY, companyLocalityLine } from "@/lib/company";
 
 /**
  * Public privacy notices.
- * Source: PC-IG-FRM-001 v1.0 (3 December 2026), PC-IG-NOT-001 and PC-IG-NOT-003.
+ * Source: PC-IG-FRM-001 v1.1 (16 December 2026), PC-IG-NOT-001, PC-IG-NOT-003 and PC-IG-NOT-004.
  * The employee notice (PC-IG-NOT-002) is internal and is not published here.
- *
- * Differences from the source: current phone and address, and the sentence that data
- * is never sent out of Denmark is left out until it has been confirmed for the mail provider.
- * The notice for website enquiries is based on PC-IG-002 §3.1 and §4.3 (P-14).
  */
 export type PrivacyBlock = {
   heading: string;
@@ -99,7 +95,7 @@ export const PRIVACY_NOTICES: PrivacyNotice[] = [
           "Dine pårørende, hvis du ønsker det. Vi fortæller ikke noget til din familie, fordi de spørger. Vi fortæller det, fordi du har sagt, at vi må",
         ],
         paragraphs: [
-          "Vi bruger ikke dine oplysninger til reklame, salg eller statistik om dig",
+          "Vi sender ikke dine oplysninger ud af Danmark, og vi bruger dem ikke til reklame, salg eller statistik om dig",
         ],
       },
       {
