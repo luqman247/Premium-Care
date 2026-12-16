@@ -268,7 +268,7 @@ export function ContactForm() {
         </p>
         <p className="contact-privacy">
           Fortrolig behandling{" "}
-          <Link href="/privatliv" className="signature-link">
+          <Link href="/privatliv#henvendelser" className="signature-link">
             Privatliv
           </Link>
         </p>

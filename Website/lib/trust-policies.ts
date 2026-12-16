@@ -22,7 +22,7 @@ export const TRUST_POLICIES: TrustPolicy[] = [
       "Hjemmepleje foregår i det mest private rum. Borgere og familier skal kunne dele følsomme oplysninger uden at frygte misbrug",
     commitments: [
       "Databehandling tilrettelægges efter GDPR og databeskyttelsesloven for følsomme helbredsoplysninger",
-      "Samtykke og tydelig information, før data behandles eller deles",
+      "Tydelig information om, hvilke oplysninger vi bruger, og hvorfor. Samtykke kun til det, du frit kan sige nej til",
       "Adgangskontrol, kryptering og sikker dokumentation. Journalsystem er endnu ikke anskaffet",
       "Borgere og pårørende kan anmode om indsigt i relevante oplysninger",
       "Databrud indberettes til Datatilsynet, når loven kræver det",

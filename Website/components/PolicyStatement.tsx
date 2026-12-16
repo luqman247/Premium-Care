@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TrustPolicy } from "@/lib/trust-policies";
+import { PrivacyNotices } from "@/components/PrivacyNotices";
 import { SecureContactNotice } from "@/components/SecureContactNotice";
 import { COMPANY } from "@/lib/company";
 
@@ -63,6 +64,8 @@ export function PolicyStatement({ policy }: PolicyStatementProps) {
             </ul>
           </div>
         </section>
+
+        {policy.slug === "privatliv" && <PrivacyNotices />}
 
         {policy.documentStatus && (
           <section className="section-padding" aria-labelledby="policy-document">
